@@ -1,0 +1,59 @@
+---
+title: "Quarto Quick Look"
+subtitle: "A brief demo of Quarto"
+author: "Adam Ross Nelson"
+execute:
+  echo: true
+  warning: false
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    number-sections: true
+  pdf:
+    toc: true
+    number-sections: true
+engine: jupyter
+jupyter: python3
+---
+
+# Introduction
+
+Here is my introduction.
+
+# Here is A Level One Heading
+
+We can now have text here. It can be whatever long we want. {{< lipsum 3 >}}
+
+## Second Level (Some Code)
+
+In this section we demonstrate how to show some code.
+
+```{python}
+print('Hello World')
+```
+
+## Second Level (A Viz)
+
+In this section we also show how to show a figure. See @fig-mpg-scatter for the relationship between weight and fuel efficiency.
+
+```{python}
+#| label: fig-mpg-scatter
+#| fig-cap: "Relationship between vehicle weight and MPG"
+#| fig-align: center
+
+import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+mpg = sns.load_dataset('mpg').dropna()
+
+fig, ax = plt.subplots(figsize=(8, 4))
+sns.scatterplot(data=mpg, y='mpg', x='weight', ax=ax)
+```
+
+As shown in @fig-mpg-scatter, heavier vehicles tend to have lower fuel efficiency.
+
+# Another First Level
+
+{{< lipsum 5 >}}

@@ -1,0 +1,41 @@
+---
+title: "Quarto Quick Slides"
+subtitle: "A brief demo presentation"
+author: "Adam Ross Nelson"
+format: revealjs
+engine: jupyter
+jupyter: python3
+---
+
+## Hello World in Python
+
+Here's a simple Python example:
+
+```{python}
+print('Hello World')
+```
+
+## MPG Scatter Plot
+
+```{python}
+#| label: fig-mpg
+#| fig-cap: "Weight vs MPG"
+
+import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+mpg = sns.load_dataset('mpg').dropna()
+
+fig, ax = plt.subplots(figsize=(8, 4))
+sns.scatterplot(data=mpg, y='mpg', x='weight', ax=ax)
+```
+
+## Sample Data Table
+
+| Vehicle | MPG | Weight | Cylinders |
+|---------|-----|--------|-----------|
+| Toyota  | 32  | 2500   | 4         |
+| Ford    | 18  | 4200   | 8         |
+| Honda   | 35  | 2300   | 4         |
+| Chevy   | 22  | 3500   | 6         |
